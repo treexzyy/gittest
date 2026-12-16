@@ -1,84 +1,85 @@
-# ⛅ Arduino Weather Station
+<table>
+  <tr>
+    <td width="65%" valign="top">
+      <h1>⛅ Arduino Weather Station</h1>
+      <p>
+        <img src="https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white" alt="C++">
+        <img src="https://img.shields.io/badge/DHT11-6A5ACD?style=flat" alt="DHT11">
+        <img src="https://img.shields.io/badge/LCD_16×2-1E90FF?style=flat" alt="LCD 16x2">
+        <img src="https://img.shields.io/badge/Version-1.0.0-lightgrey?style=flat" alt="Version">
+        <img src="https://img.shields.io/badge/License-MIT-green?style=flat" alt="License">
+      </p>
+      <p>Проєкт метеостанції на базі Arduino, яка вимірює температуру та вологість повітря і відображає дані на LCD-дисплеї.</p>
+    </td>
+    <td width="35%" align="center" valign="middle">
+      <img src="images/device.png" alt="Arduino Weather Station" width="260">
+    </td>
+  </tr>
+</table>
 
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat&logo=arduino&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white)
-![DHT11](https://img.shields.io/badge/DHT11-6A5ACD?style=flat)
-![LCD 16x2](https://img.shields.io/badge/LCD_16×2-1E90FF?style=flat)
-![Version](https://img.shields.io/badge/Version-1.0.0-lightgrey?style=flat)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat)
-
-Проєкт метеостанції на базі Arduino, яка вимірює температуру та вологість повітря і відображає дані на LCD-дисплеї.
-
----
-
-## ✨ Можливості
-* Вимірювання температури повітря в режимі реального часу.
-* Вимірювання відносної вологості повітря.
-* Зручне відображення показників на дисплеї LCD 16×2.
-* Просте та зрозуміле підключення компонентів по шині I2C.
-
-## ⚙️ Використані компоненти
-
-| Компонент | Кількість | Опис |
-| :--- | :---: | :--- |
-| Arduino Uno | 1 | Мікроконтролер |
-| DHT11 | 1 | Датчик температури і вологості |
-| LCD 16×2 (I2C) | 1 | Дисплей для виведення даних |
-| З'єднувальні дроти | кілька | Для підключення компонентів |
-
-## 🔌 Схема підключення
-
-![Схема підключення](images/scheme.png)
-
-### Таблиця підключення пінів
-
-| Компонент | Пін компонента | Пін Arduino Uno |
-| :--- | :---: | :---: |
-| **DHT11** | VCC (+) | 5V |
-| **DHT11** | DATA (OUT) | D2 |
-| **DHT11** | GND (-) | GND |
-| **LCD 16×2 (I2C)** | VCC | 5V |
-| **LCD 16×2 (I2C)** | GND | GND |
-| **LCD 16×2 (I2C)** | SDA | A4 |
-| **LCD 16×2 (I2C)** | SCL | A5 |
-
-## 💻 Приклад коду
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>✨ Можливості</h3>
+      <ul>
+        <li>✅ Вимірювання температури.</li>
+        <li>✅ Вимірювання вологості.</li>
+        <li>✅ Відображення даних на LCD 16×2.</li>
+        <li>✅ Просте та зрозуміле підключення.</li>
+      </ul>
+      <br>
+      <h3>🔌 Схема підключення</h3>
+      <p align="center">
+        <img src="images/scheme.png" alt="Схема підключення" width="100%">
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚙️ Використані компоненти</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Компонент</th>
+            <th align="center">Кількість</th>
+            <th>Опис</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Arduino Uno</td>
+            <td align="center">1</td>
+            <td>Мікроконтролер</td>
+          </tr>
+          <tr>
+            <td>DHT11</td>
+            <td align="center">1</td>
+            <td>Датчик температури і вологості</td>
+          </tr>
+          <tr>
+            <td>LCD 16×2 (I2C)</td>
+            <td align="center">1</td>
+            <td>Дисплей для виведення даних</td>
+          </tr>
+          <tr>
+            <td>З'єднувальні дроти</td>
+            <td align="center">кілька</td>
+            <td>Для підключення компонентів</td>
+          </tr>
+        </tbody>
+      </table>
+      <br>
+      <h3>💻 Приклад коду</h3>
 
 ```cpp
-#include <Wire.h>
 #include <DHT.h>
 #include <LiquidCrystal_I2C.h>
 
-#define DHTPIN 2
-#define DHTTYPE DHT11
-
-DHT dht(DHTPIN, DHTTYPE);
+DHT dht(2, DHT11);
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
-void setup() {
-    dht.begin();
-    lcd.init();
-    lcd.backlight();
-    lcd.setCursor(0, 0);
-    lcd.print("Weather Station");
-    delay(1500);
-    lcd.clear();
-}
-
 void loop() {
-    float t = dht.readTemperature();
-    float h = dht.readHumidity();
-
-    if (isnan(t) || isnan(h)) {
-        lcd.setCursor(0, 0);
-        lcd.print("Sensor error!");
-        return;
-    }
-
-    lcd.setCursor(0, 0);
-    lcd.print("T: " + String(t, 1) + " C   ");
-    lcd.setCursor(0, 1);
-    lcd.print("H: " + String(h, 0) + " %   ");
-
-    delay(2000);
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+  lcd.setCursor(0, 0); lcd.print("T: " + String(t) + " °C");
+  lcd.setCursor(0, 1); lcd.print("H: " + String(h) + " %");
+  delay(2000);
 }
