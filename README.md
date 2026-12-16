@@ -30,7 +30,7 @@
       <br>
       <h3>🔌 Схема підключення</h3>
       <p align="center">
-        <img src="images/scheme.png" alt="Схема підключення" width="100%">
+        <img src="images/scheme.png" alt="Схема підключення DHT11 до Arduino UNO" width="100%">
       </p>
     </td>
     <td width="50%" valign="top">
